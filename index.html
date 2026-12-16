@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Campus event management forum" />
+  <title>RBRBH — Roundtables, Bookings, Relato, and Building Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="splash.css" />
+</head>
+<body>
+  <div class="splash-screen" id="splashScreen" aria-label="RBRBH loading screen"><div class="splash-mark">RBRBH</div><div class="splash-name">Roundtables, Bookings, Relato, and Building Hub</div></div>
+  <header class="topbar">
+    <a class="brand" href="#feed" aria-label="RBRBH home"><span class="brand-mark">RBRBH</span><span>RBRBH</span></a>
+    <div class="top-actions">
+      <button class="icon-button" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☾</button>
+      <button class="text-button" id="loginButton">Log in</button>
+      <button class="primary-button" id="signupButton">Join</button>
+      <button class="avatar-button hidden" id="accountButton">?</button>
+    </div>
+  </header>
+
+  <main class="site-shell">
+    <aside class="left-rail">
+      <nav class="nav-list">
+        <a class="nav-item active" href="#feed"><span>⌂</span> Home</a>
+        <a class="nav-item" href="#rooms"><span>▦</span> Rooms</a>
+      </nav>
+      <div class="rail-note">
+        <p class="eyebrow">CAMPUS BOARD</p>
+        <p>A simple place to share what’s happening around campus.</p>
+      </div>
+    </aside>
+
+    <section class="content-column" id="feed">
+      <div class="feed-header">
+        <div><p class="eyebrow">YOUR CAMPUS</p><h1>Recent posts</h1></div>
+        <button class="primary-button" id="newPostButton">＋ Create post</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter active" data-filter="hot">Hot</button>
+        <button class="filter" data-filter="new">New</button>
+        <button class="filter" data-filter="top">Top</button>
+        <span class="filter-spacer"></span>
+        <button class="text-button small" id="roomFilterButton">All rooms ▾</button>
+      </div>
+      <div id="postList" class="post-list"></div>
+      <div id="emptyState" class="empty-state hidden"><strong>Nothing here yet.</strong><span>Be the first person to share something with campus.</span><button class="primary-button" id="emptyPostButton">Create a post</button></div>
+    </section>
+
+    <aside class="right-rail">
+      <div class="side-card orange-card">
+        <p class="eyebrow">CAMPUS THIS WEEK</p>
+        <h2>Make space for good things.</h2>
+        <p>Post an event, ask a question, or help someone find a room.</p>
+        <button class="dark-button" id="sidePostButton">Create a post</button>
+      </div>
+      <div class="side-card" id="rooms">
+        <div class="side-heading"><h3>Browse rooms</h3><span class="muted">45 total</span></div>
+        <div id="roomLinks" class="room-links"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" id="modal" role="dialog" aria-modal="true"></section>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
